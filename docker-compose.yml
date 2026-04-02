@@ -1,0 +1,90 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scraper-postgres
+    environment:
+      POSTGRES_DB: scraperdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d scraperdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  python-extractor:
+    build:
+      context: ./python-extractor
+      dockerfile: Dockerfile
+    container_name: scraper-python-extractor
+    environment:
+      APP_ENV: development
+      HOST: 0.0.0.0
+      PORT: 8000
+      ENABLE_REAL_LLM: "false"
+      ENABLE_MOCK_FALLBACK: "true"
+      REQUEST_TIMEOUT_SECONDS: 30
+      MAX_INPUT_CHARS: 20000
+      MAX_CHUNK_CHARS: 4000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Scraper.Api/Dockerfile
+    container_name: scraper-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__PostgreSql: Host=postgres;Port=5432;Database=scraperdb;Username=postgres;Password=postgres
+      PythonExtractor__BaseUrl: http://python-extractor:8000
+      PythonExtractor__TimeoutSeconds: 30
+      PythonExtractor__EnableMockFallback: "true"
+      WorkerOptions__PollIntervalSeconds: 5
+      WorkerOptions__BatchSize: 3
+      WorkerOptions__StaleJobThresholdMinutes: 15
+    ports:
+      - "5164:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      python-extractor:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Scraper.Worker/Dockerfile
+    container_name: scraper-worker
+    environment:
+      DOTNET_ENVIRONMENT: Development
+      ConnectionStrings__PostgreSql: Host=postgres;Port=5432;Database=scraperdb;Username=postgres;Password=postgres
+      PythonExtractor__BaseUrl: http://python-extractor:8000
+      PythonExtractor__TimeoutSeconds: 30
+      PythonExtractor__EnableMockFallback: "true"
+      WorkerOptions__PollIntervalSeconds: 5
+      WorkerOptions__BatchSize: 3
+      WorkerOptions__StaleJobThresholdMinutes: 15
+    depends_on:
+      postgres:
+        condition: service_healthy
+      python-extractor:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
