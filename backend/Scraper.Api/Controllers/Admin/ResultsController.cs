@@ -20,9 +20,10 @@ public class ResultsController : ControllerBase
     [ProducesResponseType(typeof(IReadOnlyList<ResultListItemDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<ResultListItemDto>>> GetAll(
         [FromQuery] Guid? sourceId,
+        [FromQuery] Guid? companyId,
         CancellationToken cancellationToken)
     {
-        var results = await _resultService.GetAllAsync(sourceId, cancellationToken);
+        var results = await _resultService.GetAllAsync(sourceId, companyId, cancellationToken);
         return Ok(results);
     }
 

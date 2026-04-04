@@ -4,6 +4,8 @@ public sealed record ResultListItemDto(
     Guid Id,
     Guid JobId,
     Guid SourceId,
+    Guid? CompanyId,
+    string? CompanyName,
     string? ExternalId,
     string? LocationName,
     string? Street,

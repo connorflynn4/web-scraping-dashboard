@@ -14,11 +14,19 @@ public class ResultService : IResultService
         _dbContext = dbContext;
     }
 
-    public async Task<IReadOnlyList<ResultListItemDto>> GetAllAsync(Guid? sourceId, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<ResultListItemDto>> GetAllAsync(
+        Guid? sourceId,
+        Guid? companyId,
+        CancellationToken cancellationToken)
     {
         var query = _dbContext.ScrapeResults
             .AsNoTracking()
             .AsQueryable();
+
+        if (companyId.HasValue)
+        {
+            query = query.Where(result => result.Source.Company != null && result.Source.Company.Id == companyId.Value);
+        }
 
         if (sourceId.HasValue)
         {
@@ -31,6 +39,8 @@ public class ResultService : IResultService
                 result.Id,
                 result.JobId,
                 result.SourceId,
+                result.Source.Company != null ? result.Source.Company.Id : null,
+                result.Source.Company != null ? result.Source.Company.Name : null,
                 result.ExternalId,
                 result.LocationName,
                 result.Street,
@@ -61,7 +71,7 @@ public class ResultService : IResultService
             return null;
         }
 
-        var results = await GetAllAsync(sourceId, cancellationToken);
+        var results = await GetAllAsync(sourceId, null, cancellationToken);
 
         return new SourceResultsResponseDto(
             source.Id,

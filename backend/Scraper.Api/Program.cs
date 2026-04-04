@@ -29,6 +29,15 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var promptLibrarySeedService = scope.ServiceProvider.GetRequiredService<Scraper.Application.Interfaces.IPromptLibrarySeedService>();
+    await promptLibrarySeedService.SeedAsync(CancellationToken.None);
+
+    var seedService = scope.ServiceProvider.GetRequiredService<Scraper.Application.Interfaces.IPricingAnalysisSeedService>();
+    await seedService.SeedAsync(CancellationToken.None);
+}
+
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())

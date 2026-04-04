@@ -1,12 +1,12 @@
 namespace Scraper.Application.DTOs;
 
 public sealed record DashboardSummaryDto(
-    int TotalSources,
-    int ActiveSources,
-    int JobsToday,
-    int PendingJobs,
-    int RunningJobs,
-    int SucceededJobs,
-    int FailedJobs,
-    int TotalResults,
-    IReadOnlyList<RecentJobDto> RecentJobs);
+    int TotalCompanies,
+    int ActiveCompanies,
+    int TotalLocations,
+    int SyncJobsToday,
+    int PendingSyncJobs,
+    int RunningSyncJobs,
+    int SucceededSyncJobs,
+    int FailedSyncJobs,
+    IReadOnlyList<RecentSyncJobDto> RecentSyncJobs);

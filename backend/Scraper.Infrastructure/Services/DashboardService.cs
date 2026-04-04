@@ -20,24 +20,27 @@ public class DashboardService : IDashboardService
         var todayUtc = DateTime.UtcNow.Date;
         var tomorrowUtc = todayUtc.AddDays(1);
 
-        var totalSources = await _dbContext.Sources.CountAsync(cancellationToken);
-        var activeSources = await _dbContext.Sources.CountAsync(source => source.IsActive, cancellationToken);
-        var jobsToday = await _dbContext.ScrapeJobs.CountAsync(
+        var companySyncJobs = _dbContext.ScrapeJobs
+            .Where(job => job.Source.IsSystemManaged);
+
+        var totalCompanies = await _dbContext.Companies.CountAsync(cancellationToken);
+        var activeCompanies = await _dbContext.Companies.CountAsync(company => company.IsActive, cancellationToken);
+        var totalLocations = await _dbContext.CompanyLocations.CountAsync(location => location.IsActive, cancellationToken);
+        var jobsToday = await companySyncJobs.CountAsync(
             job => job.CreatedAtUtc >= todayUtc && job.CreatedAtUtc < tomorrowUtc,
             cancellationToken);
-        var pendingJobs = await _dbContext.ScrapeJobs.CountAsync(job => job.Status == JobStatus.Pending, cancellationToken);
-        var runningJobs = await _dbContext.ScrapeJobs.CountAsync(job => job.Status == JobStatus.Running, cancellationToken);
-        var succeededJobs = await _dbContext.ScrapeJobs.CountAsync(job => job.Status == JobStatus.Succeeded, cancellationToken);
-        var failedJobs = await _dbContext.ScrapeJobs.CountAsync(job => job.Status == JobStatus.Failed, cancellationToken);
-        var totalResults = await _dbContext.ScrapeResults.CountAsync(cancellationToken);
+        var pendingJobs = await companySyncJobs.CountAsync(job => job.Status == JobStatus.Pending, cancellationToken);
+        var runningJobs = await companySyncJobs.CountAsync(job => job.Status == JobStatus.Running, cancellationToken);
+        var succeededJobs = await companySyncJobs.CountAsync(job => job.Status == JobStatus.Succeeded, cancellationToken);
+        var failedJobs = await companySyncJobs.CountAsync(job => job.Status == JobStatus.Failed, cancellationToken);
 
-        var recentJobs = await _dbContext.ScrapeJobs
+        var recentJobs = await companySyncJobs
             .AsNoTracking()
             .OrderByDescending(job => job.CreatedAtUtc)
             .Take(5)
-            .Select(job => new RecentJobDto(
+            .Select(job => new RecentSyncJobDto(
                 job.Id,
-                job.SourceId,
+                job.Source.Company!.Id,
                 job.Source.Name,
                 job.Status,
                 job.AttemptCount,
@@ -49,14 +52,14 @@ public class DashboardService : IDashboardService
             .ToListAsync(cancellationToken);
 
         return new DashboardSummaryDto(
-            totalSources,
-            activeSources,
+            totalCompanies,
+            activeCompanies,
+            totalLocations,
             jobsToday,
             pendingJobs,
             runningJobs,
             succeededJobs,
             failedJobs,
-            totalResults,
             recentJobs);
     }
 }

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Scraper.Application.DTOs;
 using Scraper.Application.Interfaces;
 using Scraper.Domain.Entities;
 using Scraper.Domain.Enums;
@@ -18,6 +19,7 @@ public class JobExecutor : IJobExecutor
     private readonly IPageFetcherFactory _pageFetcherFactory;
     private readonly IExtractionOrchestrator _extractionOrchestrator;
     private readonly IResultPersistenceService _resultPersistenceService;
+    private readonly ICompanySyncExecutionService _companySyncExecutionService;
     private readonly ILogger<JobExecutor> _logger;
 
     public JobExecutor(
@@ -26,6 +28,7 @@ public class JobExecutor : IJobExecutor
         IPageFetcherFactory pageFetcherFactory,
         IExtractionOrchestrator extractionOrchestrator,
         IResultPersistenceService resultPersistenceService,
+        ICompanySyncExecutionService companySyncExecutionService,
         ILogger<JobExecutor> logger)
     {
         _dbContext = dbContext;
@@ -33,6 +36,7 @@ public class JobExecutor : IJobExecutor
         _pageFetcherFactory = pageFetcherFactory;
         _extractionOrchestrator = extractionOrchestrator;
         _resultPersistenceService = resultPersistenceService;
+        _companySyncExecutionService = companySyncExecutionService;
         _logger = logger;
     }
 
@@ -41,6 +45,8 @@ public class JobExecutor : IJobExecutor
         var totalStopwatch = Stopwatch.StartNew();
 
         var job = await _dbContext.ScrapeJobs
+            .Include(existing => existing.Source)
+            .ThenInclude(source => source.Company)
             .Include(existing => existing.Source)
             .ThenInclude(source => source.ExtractionProfile)
             .SingleOrDefaultAsync(existing => existing.Id == jobId, cancellationToken);
@@ -69,6 +75,12 @@ public class JobExecutor : IJobExecutor
         if (!job.Source.IsActive)
         {
             await FailJobAsync(job.Id, job.SourceId, "The source for this job is inactive.", null);
+            return;
+        }
+
+        if (job.Source.Company is not null)
+        {
+            await ExecuteCompanySyncAsync(job, totalStopwatch, cancellationToken);
             return;
         }
 
@@ -121,6 +133,52 @@ public class JobExecutor : IJobExecutor
                 persistenceSummary.TotalExtracted,
                 persistenceSummary.Inserted,
                 persistenceSummary.SkippedDuplicates,
+                totalStopwatch.ElapsedMilliseconds);
+        }
+        catch (Exception exception)
+        {
+            await FailJobAsync(job.Id, job.SourceId, exception.Message, exception);
+        }
+    }
+
+    private async Task ExecuteCompanySyncAsync(
+        ScrapeJob job,
+        Stopwatch totalStopwatch,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            job.Status = JobStatus.Running;
+            job.AttemptCount += 1;
+            job.StartedAtUtc ??= DateTime.UtcNow;
+            job.FinishedAtUtc = null;
+            job.ErrorMessage = null;
+
+            await _dbContext.SaveChangesAsync(cancellationToken);
+
+            var persistenceSummary = await _companySyncExecutionService.ExecuteAsync(
+                job,
+                job.Source.Company!,
+                cancellationToken);
+
+            job.Status = JobStatus.Succeeded;
+            job.FinishedAtUtc = DateTime.UtcNow;
+            job.ErrorMessage = null;
+
+            await _dbContext.SaveChangesAsync(CancellationToken.None);
+
+            totalStopwatch.Stop();
+
+            _logger.LogInformationSafe(
+                "Company sync job {JobId} for company {CompanyId} ({CompanyName}) succeeded. Adapter={AdapterKey}, Inserted={InsertedCount}, Updated={UpdatedCount}, Deactivated={DeactivatedCount}, ActiveLocations={ActiveLocationCount}, TotalMs={TotalMs}.",
+                job.Id,
+                job.Source.Company!.Id,
+                job.Source.Company.Name,
+                job.Source.Company.AdapterKey,
+                persistenceSummary.Inserted,
+                persistenceSummary.Updated,
+                persistenceSummary.Deactivated,
+                persistenceSummary.ActiveLocationCount,
                 totalStopwatch.ElapsedMilliseconds);
         }
         catch (Exception exception)

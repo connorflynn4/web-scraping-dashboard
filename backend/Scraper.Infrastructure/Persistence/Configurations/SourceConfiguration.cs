@@ -30,6 +30,9 @@ public class SourceConfiguration : IEntityTypeConfiguration<Source>
         builder.Property(source => source.IsActive)
             .IsRequired();
 
+        builder.Property(source => source.IsSystemManaged)
+            .IsRequired();
+
         builder.Property(source => source.CreatedAtUtc)
             .IsRequired();
 
@@ -55,6 +58,7 @@ public class SourceConfiguration : IEntityTypeConfiguration<Source>
             BaseUrl = DemoSeedData.BaseUrl,
             SourceType = SourceType.StaticHtml,
             IsActive = true,
+            IsSystemManaged = false,
             CreatedAtUtc = DemoSeedData.CreatedAtUtc
         });
     }

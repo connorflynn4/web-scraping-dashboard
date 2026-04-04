@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -76,3 +77,58 @@ class ErrorResponse(BaseModel):
     status: int
     detail: str
     diagnostics: dict[str, Any] | None = None
+
+
+class CompanySyncRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    company_id: UUID
+    company_name: str = Field(min_length=1, max_length=200)
+    slug: str = Field(min_length=1, max_length=150)
+    website: str = Field(min_length=1, max_length=2000)
+    adapter_key: str = Field(min_length=1, max_length=100)
+    source_url: str = Field(min_length=1, max_length=2000)
+
+
+class CompanyLocationDto(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    external_id: str | None = None
+    location_name: str | None = None
+    street: str | None = None
+    city: str | None = None
+    region: str | None = None
+    postal_code: str | None = None
+    country: str | None = None
+    phone: str | None = None
+    hours: str | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    raw_fragment: str | None = None
+
+
+class CompanySyncDiagnostics(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    provider_used: str
+    used_browser: bool
+    candidate_count: int
+    warning_messages: list[str] = Field(default_factory=list)
+
+
+class CompanySyncResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_url: str
+    adapter_key: str
+    location_count: int
+    locations: list[CompanyLocationDto]
+    used_fallback: bool
+    sync_mode: str
+    diagnostics: CompanySyncDiagnostics
+
+    @model_validator(mode="after")
+    def ensure_count_matches_locations(self) -> "CompanySyncResponse":
+        self.location_count = len(self.locations)
+        self.diagnostics.candidate_count = len(self.locations)
+        return self

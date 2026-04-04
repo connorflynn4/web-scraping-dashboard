@@ -8,6 +8,8 @@ artifacts/
 TestResults/
 
 node_modules/
+.next/
+.npm-cache/
 
 python-extractor/.venv/
 python-extractor/venv/

@@ -21,6 +21,7 @@ public class SourceService : ISourceService
     {
         return await _dbContext.Sources
             .AsNoTracking()
+            .Where(source => !source.IsSystemManaged)
             .OrderByDescending(source => source.CreatedAtUtc)
             .Select(source => new SourceListItemDto(
                 source.Id,
@@ -41,7 +42,7 @@ public class SourceService : ISourceService
     {
         return await _dbContext.Sources
             .AsNoTracking()
-            .Where(source => source.Id == id)
+            .Where(source => source.Id == id && !source.IsSystemManaged)
             .Select(source => new SourceDetailDto(
                 source.Id,
                 source.Name,
@@ -80,6 +81,7 @@ public class SourceService : ISourceService
             BaseUrl = request.BaseUrl.Trim(),
             SourceType = request.SourceType,
             IsActive = request.IsActive,
+            IsSystemManaged = false,
             CreatedAtUtc = now
         };
 
@@ -108,7 +110,7 @@ public class SourceService : ISourceService
 
         var source = await _dbContext.Sources
             .Include(existing => existing.ExtractionProfile)
-            .SingleOrDefaultAsync(existing => existing.Id == id, cancellationToken);
+            .SingleOrDefaultAsync(existing => existing.Id == id && !existing.IsSystemManaged, cancellationToken);
 
         if (source is null)
         {
@@ -144,7 +146,9 @@ public class SourceService : ISourceService
 
     public async Task<ToggleSourceResponseDto?> ToggleAsync(Guid id, CancellationToken cancellationToken)
     {
-        var source = await _dbContext.Sources.SingleOrDefaultAsync(existing => existing.Id == id, cancellationToken);
+        var source = await _dbContext.Sources.SingleOrDefaultAsync(
+            existing => existing.Id == id && !existing.IsSystemManaged,
+            cancellationToken);
 
         if (source is null)
         {

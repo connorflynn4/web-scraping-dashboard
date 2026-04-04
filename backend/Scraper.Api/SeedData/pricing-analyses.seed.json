@@ -1,0 +1,248 @@
+[
+  {
+    "name": "Website agencies in Vancouver",
+    "slug": "website-agencies-in-vancouver",
+    "industry": "Website & design agencies",
+    "location": "Vancouver, BC",
+    "description": "Seeded competitor pricing dataset for Vancouver website and design agencies using newer live-site verification data. The normalized rows preserve the strongest numeric price points while notes capture source-level nuance, visibility type, and caveats.",
+    "promptTemplateKey": "pricing-market-competitor-research",
+    "promptVariablesJson": "{\"industry\":\"Website & design agencies\",\"location\":\"Vancouver, BC\",\"N\":10}",
+    "competitors": [
+      {
+        "name": "My Cheap Web Design",
+        "location": "Vancouver, BC",
+        "source": "https://www.mycheapwebdesign.com/affordable-website-design.php",
+        "notes": "Website: https://www.mycheapwebdesign.com. pricing_visible=true; visibility_type=pricing_page; pricing_model=fixed_package; confidence=HIGH. Multiple prices fetched from separate live service pages on 2026-04-03.",
+        "pricing": [
+          {
+            "service": "Affordable Website Design (up to 5 pages)",
+            "price": 550,
+            "currency": "CAD",
+            "note": "Observed as $550 CAD. Source: https://www.mycheapwebdesign.com/affordable-website-design.php. source_type=first_party; visibility_type=pricing_page."
+          },
+          {
+            "service": "Business Website Design (includes content writing)",
+            "price": 750,
+            "currency": "CAD",
+            "note": "Observed as $750 CAD. Source: https://www.mycheapwebdesign.com/business-website-design-vancouver.php. source_type=first_party; visibility_type=service_page."
+          },
+          {
+            "service": "Custom Web Development",
+            "price": 4000,
+            "currency": "CAD",
+            "note": "Observed as Starting from $4,000 CAD. Source: https://www.mycheapwebdesign.com/custom-web-development-vancouver.php. source_type=first_party; visibility_type=service_page.",
+            "isStartingPrice": true
+          }
+        ]
+      },
+      {
+        "name": "WebPulse",
+        "location": "Vancouver, BC",
+        "source": "https://webpulse.ca/vancouver-website-development-company/",
+        "notes": "Website: https://webpulse.ca. pricing_visible=true; visibility_type=service_page; pricing_model=fixed_package_and_retainer; confidence=HIGH. Starting price of $499 CAD confirmed across multiple live pages. $40/month AI automation starter plan confirmed on live service page on 2026-04-03.",
+        "pricing": [
+          {
+            "service": "Web Design & Development (starting price)",
+            "price": 499,
+            "currency": "CAD",
+            "note": "Observed as Starting from $499 CAD. Source: https://webpulse.ca/vancouver-website-development-company/. source_type=first_party; visibility_type=service_page.",
+            "isStartingPrice": true
+          },
+          {
+            "service": "AI Paperwork Automation - Starter Plan",
+            "price": 40,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Observed as $40 CAD/month. Source: https://webpulse.ca/ai-do-my-paperwork/. source_type=first_party; visibility_type=service_page."
+          }
+        ]
+      },
+      {
+        "name": "Forge and Smith",
+        "location": "Vancouver, BC (Suite 346, 1231 Pacific Blvd)",
+        "source": "https://forgeandsmith.com/services/hosting-maintenance/",
+        "notes": "Website: https://forgeandsmith.com. pricing_visible=true; visibility_type=service_page; pricing_model=retainer_tiers; confidence=HIGH. Maintenance and hosting prices fetched directly from live page on 2026-04-03. Website build/design project pricing is not publicly listed and still requires a custom quote.",
+        "pricing": [
+          {
+            "service": "Website Hosting (starting)",
+            "price": 65,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Observed as $65 CAD/month. Source: https://forgeandsmith.com/services/hosting-maintenance/. source_type=first_party; visibility_type=service_page.",
+            "isStartingPrice": true
+          },
+          {
+            "service": "The Anvil - Basic Website Maintenance",
+            "price": 200,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Observed as $200 CAD/month. Source: https://forgeandsmith.com/services/hosting-maintenance/. source_type=first_party; visibility_type=service_page."
+          },
+          {
+            "service": "The Forge - Premium Website Maintenance",
+            "price": 450,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Observed as $450 CAD/month. Source: https://forgeandsmith.com/services/hosting-maintenance/. source_type=first_party; visibility_type=service_page."
+          },
+          {
+            "service": "The Vault - Elite Website Maintenance",
+            "price": 975,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Observed as $975 CAD/month. Source: https://forgeandsmith.com/services/hosting-maintenance/. source_type=first_party; visibility_type=service_page."
+          }
+        ]
+      },
+      {
+        "name": "Vandesign",
+        "location": "Vancouver, BC",
+        "source": "https://vandesign.ca/",
+        "notes": "Website: https://vandesign.ca. pricing_visible=true; visibility_type=service_page; pricing_model=custom_quote_with_range; confidence=MEDIUM. Range stated on live homepage as a typical project cost. Not a fixed package; final quote depends on scope. Confirmed via live site on 2026-04-03.",
+        "pricing": [
+          {
+            "service": "Webflow Website Projects (typical range)",
+            "price": 5000,
+            "currency": "CAD",
+            "note": "Observed as range $5,000-$10,000 CAD. Stored as lower bound for normalization. Source: https://vandesign.ca/. source_type=first_party; visibility_type=service_page."
+          }
+        ]
+      },
+      {
+        "name": "Unique Web Development",
+        "location": "Richmond, BC (serving Vancouver)",
+        "source": "https://www.uniquewebdevelopment.com/pricing/",
+        "notes": "Website: https://www.uniquewebdevelopment.com. pricing_visible=true; visibility_type=pricing_page; pricing_model=custom_quote_with_range; confidence=MEDIUM. Range stated on their live /pricing/ page. All projects are custom-quoted; the range is advisory. Confirmed on 2026-04-03.",
+        "pricing": [
+          {
+            "service": "Custom web design projects (average range)",
+            "price": 2000,
+            "currency": "CAD",
+            "note": "Observed as range $2,000-$5,000 CAD. Stored as lower bound for normalization. Source: https://www.uniquewebdevelopment.com/pricing/. source_type=first_party; visibility_type=pricing_page."
+          }
+        ]
+      },
+      {
+        "name": "ThinkProfits.com Inc.",
+        "location": "Vancouver, BC (602-1388 Homer Street)",
+        "source": "https://thinkprofits.com/vancouver-web-design-services/web-design-development-pricing/",
+        "notes": "Website: https://thinkprofits.com. pricing_visible=true; visibility_type=pricing_page; pricing_model=fixed_package_tiers; confidence=HIGH. Full Bronze/Silver/Gold/Platinum pricing grid fetched directly from live pricing page on 2026-04-03.",
+        "pricing": [
+          {
+            "service": "Bronze - Web Design & Development (4 pages)",
+            "price": 3999,
+            "currency": "CAD",
+            "note": "Observed as $3,999 CAD. Source: https://thinkprofits.com/vancouver-web-design-services/web-design-development-pricing/. source_type=first_party; visibility_type=pricing_page."
+          },
+          {
+            "service": "Silver - Web Design & Development (7 pages)",
+            "price": 6999,
+            "currency": "CAD",
+            "note": "Observed as $6,999 CAD. Source: https://thinkprofits.com/vancouver-web-design-services/web-design-development-pricing/. source_type=first_party; visibility_type=pricing_page."
+          },
+          {
+            "service": "Gold - Web Design & Development (8 pages)",
+            "price": 9999,
+            "currency": "CAD",
+            "note": "Observed as $9,999 CAD. Source: https://thinkprofits.com/vancouver-web-design-services/web-design-development-pricing/. source_type=first_party; visibility_type=pricing_page."
+          },
+          {
+            "service": "Platinum - Web Design & Development (16 pages, most popular)",
+            "price": 14999,
+            "currency": "CAD",
+            "note": "Observed as $14,999 CAD. Source: https://thinkprofits.com/vancouver-web-design-services/web-design-development-pricing/. source_type=first_party; visibility_type=pricing_page."
+          }
+        ]
+      },
+      {
+        "name": "VN Web Group",
+        "location": "Vancouver, BC",
+        "source": "https://www.vnwebsolutions.ca/website-maintenance/",
+        "notes": "Website: https://www.vnwebsolutions.ca. pricing_visible=true; visibility_type=pricing_page; pricing_model=hourly_and_prepaid_blocks; confidence=HIGH. Maintenance pricing fetched directly from live page on 2026-04-03. Website build pricing not publicly listed and still requires a custom quote.",
+        "pricing": [
+          {
+            "service": "Website Maintenance - Hourly Rate",
+            "price": 120,
+            "currency": "CAD",
+            "billing": "hourly",
+            "note": "Observed as $120 CAD/hour. Source: https://www.vnwebsolutions.ca/website-maintenance/. source_type=first_party; visibility_type=pricing_page."
+          },
+          {
+            "service": "Website Maintenance - 10 Hours Prepaid (10% off)",
+            "price": 1000,
+            "currency": "CAD",
+            "billing": "addon",
+            "note": "Observed as $1,000 CAD one-time. Source: https://www.vnwebsolutions.ca/website-maintenance/. source_type=first_party; visibility_type=pricing_page."
+          },
+          {
+            "service": "Website Maintenance - 20 Hours Prepaid (20% off)",
+            "price": 1920,
+            "currency": "CAD",
+            "billing": "addon",
+            "note": "Observed as $1,920 CAD one-time. Source: https://www.vnwebsolutions.ca/website-maintenance/. source_type=first_party; visibility_type=pricing_page."
+          }
+        ]
+      },
+      {
+        "name": "Ecommerce Pro",
+        "location": "Vancouver, BC",
+        "source": "https://www.ecommercepro.com/pages/shopify-support-retainers",
+        "notes": "Website: https://www.ecommercepro.com. pricing_visible=true; visibility_type=pricing_page; pricing_model=monthly_retainer_tiers; confidence=HIGH. Retainer prices with live Stripe buy buttons fetched from live pricing page on 2026-04-03. Prices are in USD. Master Plan is custom quote and is not stored as a numeric pricing row in the normalized dataset. New store build pricing is not publicly listed.",
+        "pricing": [
+          {
+            "service": "Shopify Retainer - Essential Plan (5 hrs/month)",
+            "price": 900,
+            "currency": "USD",
+            "billing": "monthly",
+            "note": "Observed as $900 USD/month. Source: https://www.ecommercepro.com/pages/shopify-support-retainers/. source_type=first_party; visibility_type=pricing_page."
+          },
+          {
+            "service": "Shopify Retainer - Advanced Plan (10 hrs/month)",
+            "price": 1700,
+            "currency": "USD",
+            "billing": "monthly",
+            "note": "Observed as $1,700 USD/month. Source: https://www.ecommercepro.com/pages/shopify-support-retainers/. source_type=first_party; visibility_type=pricing_page."
+          }
+        ]
+      },
+      {
+        "name": "Nirvana Canada",
+        "location": "Vancouver, BC",
+        "source": "https://www.nirvanacanada.com",
+        "notes": "Website: https://www.nirvanacanada.com. pricing_visible=false; visibility_type=not_found; pricing_model=custom_quote; confidence=LOW. No pricing visible on the live website. Old domain nirvanacanada.ca is suspended. Third-party fallback: https://clutch.co/profile/nirvana-canada reports hourly range $100-$149 CAD/hr and minimum project size $5,000 CAD, but this is supplemental only and not stored as first-party pricing."
+      },
+      {
+        "name": "Website Design Vancouver",
+        "location": "Vancouver, BC (1192 Hamilton St, V6B 2S2)",
+        "source": "https://websitedesignvancouver.ca/website-design-cost/",
+        "notes": "Website: https://websitedesignvancouver.ca. pricing_visible=true; visibility_type=service_page; pricing_model=tiered_price_guide; confidence=MEDIUM. Prices published on their own site cost guide page, fetched on 2026-04-03. Approximate figures are used on page and should be treated as strong indicators rather than locked-in packages.",
+        "pricing": [
+          {
+            "service": "Basic Website (up to 5 pages)",
+            "price": 500,
+            "currency": "CAD",
+            "note": "Observed as approximately $500 CAD. Source: https://websitedesignvancouver.ca/website-design-cost/. source_type=first_party; visibility_type=service_page."
+          },
+          {
+            "service": "Business Website (up to 10 pages)",
+            "price": 1000,
+            "currency": "CAD",
+            "note": "Observed as approximately $1,000 CAD. Source: https://websitedesignvancouver.ca/website-design-cost/. source_type=first_party; visibility_type=service_page."
+          },
+          {
+            "service": "Advanced Business Website (up to 15 pages)",
+            "price": 1500,
+            "currency": "CAD",
+            "note": "Observed as approximately $1,500 CAD. Source: https://websitedesignvancouver.ca/website-design-cost/. source_type=first_party; visibility_type=service_page."
+          },
+          {
+            "service": "E-commerce Website",
+            "price": 2500,
+            "currency": "CAD",
+            "note": "Observed as range $2,500-$10,000+ CAD. Stored as lower bound for normalization. Source: https://websitedesignvancouver.ca/website-design-cost/. source_type=first_party; visibility_type=service_page."
+          }
+        ]
+      }
+    ]
+  }
+]

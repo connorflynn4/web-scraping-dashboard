@@ -44,6 +44,11 @@ public static class DependencyInjection
             client.Timeout = TimeSpan.FromSeconds(Math.Max(1, options.TimeoutSeconds));
         });
         services.AddScoped<IDashboardService, DashboardService>();
+        services.AddScoped<ICompanyService, CompanyService>();
+        services.AddScoped<IPromptLibraryService, PromptLibraryService>();
+        services.AddScoped<IPromptLibrarySeedService, PromptLibrarySeedService>();
+        services.AddScoped<IPricingAnalysisService, PricingAnalysisService>();
+        services.AddScoped<IPricingAnalysisSeedService, PricingAnalysisSeedService>();
         services.AddScoped<ISourceService, SourceService>();
         services.AddScoped<IJobService, JobService>();
         services.AddScoped<IResultService, ResultService>();
@@ -56,7 +61,9 @@ public static class DependencyInjection
         services.AddScoped<IExtractionOrchestrator, ExtractionOrchestrator>();
         services.AddScoped<IDeterministicExtractionService, DeterministicExtractionService>();
         services.AddScoped<IAiExtractionService, AiExtractionService>();
+        services.AddScoped<ICompanySyncExecutionService, CompanySyncExecutionService>();
         services.AddScoped<IResultPersistenceService, ResultPersistenceService>();
+        services.AddScoped<ICompanyLocationPersistenceService, CompanyLocationPersistenceService>();
         services.AddScoped<IPythonExtractionClient, PythonExtractionClient>();
 
         return services;
