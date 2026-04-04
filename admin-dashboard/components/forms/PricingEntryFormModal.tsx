@@ -9,7 +9,7 @@ import type {
   PricingEntry
 } from "@/types/api";
 
-const billingOptions: PricingBillingModel[] = ["project", "addon", "monthly", "hourly"];
+const billingOptions: PricingBillingModel[] = ["project", "perUnit", "addon", "monthly", "hourly"];
 
 const defaultValues: CreateOrUpdatePricingEntryRequest = {
   service: "",
@@ -27,7 +27,7 @@ function toFormValues(initialEntry?: PricingEntry | null): CreateOrUpdatePricing
 
   return {
     service: initialEntry.service,
-    price: initialEntry.price,
+    price: initialEntry.price ?? 0,
     currency: initialEntry.currency,
     billingModel: initialEntry.billingModel,
     isStartingPrice: initialEntry.isStartingPrice,
@@ -109,11 +109,11 @@ export function PricingEntryFormModal({
               min="0"
               step="0.01"
               className="field-input"
-              value={formValues.price}
+              value={formValues.price ?? ""}
               onChange={(event) =>
                 setFormValues((current) => ({
                   ...current,
-                  price: Number(event.target.value)
+                  price: event.target.value === "" ? null : Number(event.target.value)
                 }))
               }
               required

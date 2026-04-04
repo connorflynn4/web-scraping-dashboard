@@ -19,7 +19,6 @@ public class PricingEntryConfiguration : IEntityTypeConfiguration<PricingEntry>
             .HasMaxLength(300);
 
         builder.Property(entry => entry.Price)
-            .IsRequired()
             .HasPrecision(12, 2);
 
         builder.Property(entry => entry.Currency)
@@ -32,7 +31,23 @@ public class PricingEntryConfiguration : IEntityTypeConfiguration<PricingEntry>
         builder.Property(entry => entry.IsStartingPrice)
             .IsRequired();
 
+        builder.Property(entry => entry.SourceUrl)
+            .HasMaxLength(1000);
+
+        builder.Property(entry => entry.SourceType)
+            .HasConversion<string>()
+            .HasMaxLength(32)
+            .IsRequired();
+
+        builder.Property(entry => entry.VisibilityType)
+            .HasConversion<string>()
+            .HasMaxLength(32)
+            .IsRequired();
+
+        builder.Property(entry => entry.IsInferred)
+            .IsRequired();
+
         builder.Property(entry => entry.Note)
-            .HasMaxLength(500);
+            .HasMaxLength(2000);
     }
 }

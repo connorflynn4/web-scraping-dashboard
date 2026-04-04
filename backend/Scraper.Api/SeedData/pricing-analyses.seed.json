@@ -244,5 +244,1028 @@
         ]
       }
     ]
+  },
+  {
+    "name": "Botox providers in Vancouver",
+    "slug": "botox-providers-in-vancouver",
+    "industry": "Botox",
+    "location": "Vancouver, BC",
+    "description": "Seeded competitor pricing dataset for Botox providers serving Vancouver, BC. The normalized rows preserve first-party per-unit and treatment pricing while inferred-only clinics remain clearly separated from verified clinic pricing.",
+    "promptTemplateKey": "pricing-market-competitor-research",
+    "promptVariablesJson": "{\"industry\":\"Botox\",\"location\":\"Vancouver, BC\",\"N\":10}",
+    "competitors": [
+      {
+        "name": "Vancouver Botox Clinic (BC Botox Clinics by Dr. Ward)",
+        "website": "https://vancouverbotoxclinic.com",
+        "location": "Vancouver, BC",
+        "source": "https://vancouverbotoxclinic.com/cosmetic-botox%C2%AE",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "fixed",
+        "price_min": 8.50,
+        "price_max": 8.50,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "low",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Cosmetic Botox",
+            "price": 8.50,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "Flat rate $8.50/unit, no minimum units, no consultation fee. GST (5%) and Square Reader fee (2.65%) additional. Performed by MDs and NPs.",
+            "source": "https://vancouverbotoxclinic.com/cosmetic-botox%C2%AE",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Euphora MD",
+        "website": "https://www.euphoramd.com",
+        "location": "Vancouver, BC",
+        "source": "https://www.euphoramd.com/pricing",
+        "pricing_visible": true,
+        "visibility_type": "nav_visible",
+        "pricing_model": "range",
+        "price_min": 8.00,
+        "price_max": 9.50,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "low",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Botox - Advanced Nurse Injector",
+            "price": 8.50,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "Starting at $8.50/unit with Advanced Nurse Injector. Minimum charge $150 with ANI.",
+            "source": "https://www.euphoramd.com/pricing",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          },
+          {
+            "service": "Botox - Medical Doctor",
+            "price": 9.50,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "Starting at $9.50/unit with Medical Doctor. Minimum charge $200 with MD. 2.5% credit card transaction fee applies.",
+            "source": "https://www.euphoramd.com/pricing",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          },
+          {
+            "service": "Dysport - Advanced Nurse Injector",
+            "price": 8.00,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "$8/unit with Advanced Nurse Injector.",
+            "source": "https://www.euphoramd.com/pricing",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          },
+          {
+            "service": "Dysport - Medical Doctor",
+            "price": 9.00,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "$9/unit with Medical Doctor.",
+            "source": "https://www.euphoramd.com/pricing",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Medical Rejuvenation Centre (MRC)",
+        "website": "https://mrcbc.com",
+        "location": "Vancouver, BC (Downtown; also Richmond)",
+        "source": "https://mrcbc.com/price-list/",
+        "pricing_visible": true,
+        "visibility_type": "nav_visible",
+        "pricing_model": "range",
+        "price_min": 11,
+        "price_max": 12,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Botox",
+            "price": 12,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "$12/unit. Neuromodulators listed as starting from $10/unit on price list.",
+            "source": "https://mrcbc.com/price-list/",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          },
+          {
+            "service": "Xeomin",
+            "price": 11,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "$11/unit.",
+            "source": "https://mrcbc.com/price-list/",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          },
+          {
+            "service": "Dysport",
+            "price": 11,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "$11/unit.",
+            "source": "https://mrcbc.com/price-list/",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          },
+          {
+            "service": "Hyperhidrosis Botox",
+            "price": 650,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Flat rate $650 for hyperhidrosis treatment.",
+            "source": "https://mrcbc.com/price-list/",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          },
+          {
+            "service": "MicroBotox",
+            "price": 400,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Range $400-$1100. Lower bound stored per rules.",
+            "source": "https://mrcbc.com/price-list/",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Vancouver Laser & Skin Care Centre",
+        "website": "https://www.vancouverlaser.com",
+        "location": "Vancouver, BC",
+        "source": "https://www.vancouverlaser.com/treatments/face-treatments/botox/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "starting_at",
+        "price_min": 11,
+        "price_max": 12,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Botox",
+            "price": 12,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "Treatment-specific Botox page states starting at $12/unit. An injectables overview page mentions starting at $11/unit, so the company summary range preserves that broader lower bound.",
+            "source": "https://www.vancouverlaser.com/treatments/face-treatments/botox/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Dysport",
+            "price": 11,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "Starting at $11/unit per Dysport-specific treatment page.",
+            "source": "https://www.vancouverlaser.com/treatments/face-treatments/dysport/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Waterfront Cosmetic Laser Dermatology",
+        "website": "https://waterfrontderm.com",
+        "location": "Vancouver, BC",
+        "source": "https://waterfrontderm.com/treatment/botox-cosmetic/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "starting_at",
+        "price_min": 16,
+        "price_max": null,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "high",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Botox",
+            "price": 16,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "Starting price $16/unit. Administered by double board-certified dermatologists.",
+            "source": "https://waterfrontderm.com/treatment/botox-cosmetic/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Monarch MD (Dr. Eli Akbari)",
+        "website": "https://monarchmd.ca",
+        "location": "West Vancouver, BC",
+        "source": "https://monarchmd.ca/botox/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "range",
+        "price_min": 9,
+        "price_max": 12,
+        "source_type": "first_party",
+        "confidence": "medium",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Botox",
+            "price": 9,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "Range $9-$12/unit stated on the Botox service page. Lower bound stored per range rule. Performed by double board-certified facial plastic surgeon.",
+            "source": "https://monarchmd.ca/botox/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Yaletown Laser Centre",
+        "website": "https://www.yaletownlaser.com",
+        "location": "Vancouver, BC",
+        "source": "https://www.yaletownlaser.com/blog/how-much-does-botox-typically-cost/",
+        "pricing_visible": true,
+        "visibility_type": "hidden_page",
+        "pricing_model": "fixed",
+        "price_min": 10,
+        "price_max": 10,
+        "source_type": "first_party",
+        "confidence": "medium",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Botox / Dysport",
+            "price": 10,
+            "currency": "CAD",
+            "billing": "per_unit",
+            "note": "Price of $10/unit stated in a first-party blog post. Not a dedicated pricing page, so confidence remains medium.",
+            "source": "https://www.yaletownlaser.com/blog/how-much-does-botox-typically-cost/",
+            "source_type": "first_party",
+            "visibility_type": "hidden_page",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "8 West Cosmetic Surgery & Skin Clinic",
+        "website": "https://www.8west.ca",
+        "location": "Vancouver, BC (also North Vancouver)",
+        "source": "https://www.8west.ca/botox",
+        "pricing_visible": false,
+        "visibility_type": "not_found",
+        "pricing_model": "custom_quote",
+        "price_min": null,
+        "price_max": null,
+        "source_type": "inferred_only",
+        "confidence": "low",
+        "inferred": {
+          "tier": "high",
+          "estimated_range": [12, 16]
+        },
+        "pricing": []
+      },
+      {
+        "name": "BC Laser and Skincare Clinic",
+        "website": "https://www.bclaserandskincare.com",
+        "location": "Surrey, BC (serves Vancouver Metro)",
+        "source": "https://www.bclaserandskincare.com/2021/10/what-is-the-price-of-botox/",
+        "pricing_visible": false,
+        "visibility_type": "not_found",
+        "pricing_model": "custom_quote",
+        "price_min": null,
+        "price_max": null,
+        "source_type": "inferred_only",
+        "confidence": "low",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": [300, 700]
+        },
+        "pricing": []
+      },
+      {
+        "name": "YES Medspa & Cosmetic Surgery Centre",
+        "website": "https://www.yescosmeticsurgery.com",
+        "location": "Langley, BC (serves Vancouver Metro)",
+        "source": "https://www.yescosmeticsurgery.com/blog/how-much-does-botox-cost-in-vancouver/",
+        "pricing_visible": false,
+        "visibility_type": "not_found",
+        "pricing_model": "custom_quote",
+        "price_min": null,
+        "price_max": null,
+        "source_type": "inferred_only",
+        "confidence": "low",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": [200, 950]
+        },
+        "pricing": []
+      }
+    ]
+  },
+  {
+    "name": "Gym memberships in Vancouver",
+    "slug": "gym-memberships-in-vancouver",
+    "industry": "Gym Memberships",
+    "location": "Vancouver, BC, Canada",
+    "description": "Seeded competitor pricing dataset for gym memberships across Vancouver and the surrounding metro market. The normalized rows preserve visible first-party membership prices, passes, and recurring plans while keeping billing caveats in notes.",
+    "promptTemplateKey": "pricing-market-competitor-research",
+    "promptVariablesJson": "{\"industry\":\"Gym Memberships\",\"location\":\"Vancouver, BC, Canada\",\"N\":5}",
+    "competitors": [
+      {
+        "name": "Spartacus Gym",
+        "website": "https://spartacusgym.ca",
+        "location": "1522 Commercial Drive, Vancouver, BC V5L 3Y2",
+        "source": "https://spartacusgym.ca/membership/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "range",
+        "price_min": 25,
+        "price_max": 150,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "low",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Bronze Monthly Ongoing Membership",
+            "price": 60,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Open-term auto-renewing; 4-month minimum commitment; gym floor access only.",
+            "source": "https://spartacusgym.ca/membership/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Silver Monthly Ongoing Membership",
+            "price": 75,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Open-term auto-renewing; 4-month minimum commitment; includes all group fitness classes.",
+            "source": "https://spartacusgym.ca/membership/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Gold Monthly Ongoing Membership",
+            "price": 150,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "All-inclusive: full gym + all group fitness classes + martial arts + unlimited infrared sauna; 4-month minimum.",
+            "source": "https://spartacusgym.ca/membership/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Drop-In (Bronze)",
+            "price": 25,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Single day drop-in; gym floor access.",
+            "source": "https://spartacusgym.ca/membership/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "1-Week Time-Block (Bronze)",
+            "price": 40,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "$30 credit applied toward regular membership if signed up within the week.",
+            "source": "https://spartacusgym.ca/membership/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "1-Month Time-Block (Bronze)",
+            "price": 80,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Pre-paid 1-month pass; no ongoing commitment.",
+            "source": "https://spartacusgym.ca/membership/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "3-Month Time-Block (Bronze)",
+            "price": 210,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Pre-paid 3-month pass.",
+            "source": "https://spartacusgym.ca/membership/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "6-Month Time-Block (Bronze)",
+            "price": 370,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Pre-paid 6-month pass.",
+            "source": "https://spartacusgym.ca/membership/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "12-Month Time-Block (Bronze)",
+            "price": 580,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Pre-paid 12-month pass.",
+            "source": "https://spartacusgym.ca/membership/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "YWCA Health + Fitness Centre",
+        "website": "https://ywcabc.org/fitness",
+        "location": "535 Hornby Street, Vancouver, BC",
+        "source": "https://ywcabc.org/fitness/membership/plans-and-pricing",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "range",
+        "price_min": 61,
+        "price_max": 125,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "All-Inclusive Monthly Membership",
+            "price": 71,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Unlimited access to all amenities, group fitness classes, and aquatic area. No term. $45 cancellation fee + 2 weeks notice required. Plus $50 joiner fee on sign-up. Subject to GST.",
+            "source": "https://ywcabc.org/fitness/membership/plans-and-pricing",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "One-Month (Flexible) Membership",
+            "price": 125,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Short- or long-term option; joiner fee waived when signing up again (conditions apply). Subject to GST.",
+            "source": "https://ywcabc.org/fitness/membership/plans-and-pricing",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Student Monthly Membership",
+            "price": 61,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Requires enrolment in recognized educational institution. No term; cancel with 2 weeks notice. Plus $50 joiner fee. Subject to GST.",
+            "source": "https://ywcabc.org/fitness/membership/plans-and-pricing",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Planet Fitness (North Vancouver)",
+        "website": "https://www.planetfitness.ca",
+        "location": "1025 Marine Dr, North Vancouver, BC V7P 1S6",
+        "source": "https://www.planetfitness.ca/gyms/north-vancouver-bc/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "range",
+        "price_min": 15,
+        "price_max": 29.99,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "low",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Classic Membership",
+            "price": 15,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Starting at $15/month; single home-club access; subject to $49 annual fee; taxes extra; billed to chequing account.",
+            "source": "https://www.planetfitness.ca/gyms/north-vancouver-bc/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "PF Black Card Membership",
+            "price": 29.99,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Access to any club worldwide; guest privileges; HydroMassage & tanning; subject to $49 annual fee; taxes extra; no commitment option available.",
+            "source": "https://www.planetfitness.ca/gyms/north-vancouver-bc/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Fitness World",
+        "website": "https://fitnessworld.ca",
+        "location": "Multiple Vancouver locations (Cambie, Downtown, Kingsway, Kitsilano, Georgia & Bute, Marine Gateway)",
+        "source": "https://fitnessworld.ca/membership-promo/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "range",
+        "price_min": 12.49,
+        "price_max": 21.99,
+        "source_type": "first_party",
+        "confidence": "medium",
+        "inferred": {
+          "tier": "low",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "MOVE Membership (Month-to-Month)",
+            "price": 12.49,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Billed bi-weekly at $12.49; single club access; gym floor only; $59.99 annual enhancement fee applies; prices vary by location.",
+            "source": "https://fitnessworld.ca/membership-promo/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "FIT Membership (Month-to-Month)",
+            "price": 16.99,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Billed bi-weekly at $16.99; multi-club access; unlimited group fitness classes, recovery tools, tanning; $59.99 annual enhancement fee applies.",
+            "source": "https://fitnessworld.ca/membership-promo/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "GOAL Membership (Month-to-Month)",
+            "price": 21.99,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Billed bi-weekly at $21.99; all FIT benefits + unlimited small group training, childminding, guest privileges; $59.99 annual enhancement fee applies.",
+            "source": "https://fitnessworld.ca/membership-promo/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Eastside Fitness",
+        "website": "https://eastsidefitness.ca",
+        "location": "5788 Fraser Street, Vancouver, BC V5W 2Z5",
+        "source": "https://eastsidefitness.ca/rates/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "range",
+        "price_min": 22,
+        "price_max": 139,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Drop-In Class",
+            "price": 22,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Single drop-in; includes all FitCamp Series and other workouts; 22+ workouts per week available.",
+            "source": "https://eastsidefitness.ca/rates/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "6-Pack Drop-In Bundle",
+            "price": 99,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "6 drop-in class credits; includes all FitCamp Series and other workouts.",
+            "source": "https://eastsidefitness.ca/rates/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Unlimited Monthly Pass (FitCamp Series)",
+            "price": 139,
+            "currency": "CAD",
+            "billing": "monthly",
+            "note": "Auto-renews monthly on purchase anniversary date; reserve spots in any workouts on an ongoing basis.",
+            "source": "https://eastsidefitness.ca/rates/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Teeth cleaning in Vancouver",
+    "slug": "teeth-cleaning-in-vancouver",
+    "industry": "Dentists (teeth cleaning)",
+    "location": "Vancouver, BC, Canada",
+    "description": "Seeded competitor pricing dataset for dental cleaning services in Vancouver and the surrounding metro market. Verified clinic fee pages are preserved as first-party pricing, while blog-based market references remain clearly marked as inferred only.",
+    "promptTemplateKey": "pricing-market-competitor-research",
+    "promptVariablesJson": "{\"industry\":\"Dentists (teeth cleaning)\",\"location\":\"Vancouver, BC, Canada\",\"N\":10}",
+    "extraction_date": "2026-04-04",
+    "competitors": [
+      {
+        "name": "Aarm Dental Group",
+        "website": "https://www.aarm-dental.com",
+        "location": "Vancouver, BC (multiple locations: BC Place, Beach, Beatty, Cambie, Coal Harbour, Denman, Hornby, Main, Seymour, Yaletown)",
+        "source": "https://www.aarm-dental.com/our-pricing",
+        "pricing_visible": true,
+        "visibility_type": "nav_visible",
+        "pricing_model": "fixed",
+        "price_min": 297.40,
+        "price_max": 544.70,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Complete New Patient Exam (Panoramic X-ray, 4 Bitewing X-rays, 3 Units Scaling, Polish, Fluoride)",
+            "price": 544.70,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Full new patient package per 2026 BCDA Fee Guide.",
+            "source": "https://www.aarm-dental.com/our-pricing",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          },
+          {
+            "service": "Standard New Patient Exam (Limited Oral Exam, 2 Bitewing X-rays, 3 Units Scaling, Polish, Fluoride)",
+            "price": 355.80,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Standard new patient package per 2026 BCDA Fee Guide.",
+            "source": "https://www.aarm-dental.com/our-pricing",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          },
+          {
+            "service": "Recall Exam - every 6 months (Recall Exam, 3 Units Scaling, Polish, Fluoride)",
+            "price": 297.40,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Maintenance recall visit per 2026 BCDA Fee Guide.",
+            "source": "https://www.aarm-dental.com/our-pricing",
+            "source_type": "first_party",
+            "visibility_type": "nav_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Arbutus Station Dental",
+        "website": "https://arbutusstationdental.ca",
+        "location": "#560, 2184 W Broadway, Vancouver, BC V6K 2E1 (Kitsilano)",
+        "source": "https://arbutusstationdental.ca/dental-cleaning-cost-vancouver/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "fixed",
+        "price_min": 24.60,
+        "price_max": 242.00,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Scaling - 1 Unit (15 minutes)",
+            "price": 60.50,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Per-unit scaling fee per BCDA Fee Guide.",
+            "source": "https://arbutusstationdental.ca/dental-cleaning-cost-vancouver/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Scaling - 2 Units (30 minutes)",
+            "price": 121.00,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Per-unit scaling fee per BCDA Fee Guide.",
+            "source": "https://arbutusstationdental.ca/dental-cleaning-cost-vancouver/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Scaling - 3 Units (45 minutes)",
+            "price": 181.50,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Per-unit scaling fee per BCDA Fee Guide.",
+            "source": "https://arbutusstationdental.ca/dental-cleaning-cost-vancouver/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Scaling - 4 Units (1 hour)",
+            "price": 242.00,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Per-unit scaling fee per BCDA Fee Guide.",
+            "source": "https://arbutusstationdental.ca/dental-cleaning-cost-vancouver/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Polish",
+            "price": 48.40,
+            "currency": "CAD",
+            "billing": "addon",
+            "note": "Add-on polishing, billed separately from scaling.",
+            "source": "https://arbutusstationdental.ca/dental-cleaning-cost-vancouver/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          },
+          {
+            "service": "Fluoride",
+            "price": 24.60,
+            "currency": "CAD",
+            "billing": "addon",
+            "note": "Add-on fluoride treatment, billed separately from scaling.",
+            "source": "https://arbutusstationdental.ca/dental-cleaning-cost-vancouver/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Hemlock Dental Clinic",
+        "website": "https://hemlockdentalclinic.com",
+        "location": "1262 W Broadway, Vancouver, BC V6H 0A9",
+        "source": "https://hemlockdentalclinic.com/services/preventative-dental-care/professional-dental-cleaning/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "fixed",
+        "price_min": 299.00,
+        "price_max": 299.00,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Comprehensive Cleaning Package (Scaling, Polishing, Dental Exam, Fluoride, Digital X-rays, Personalized Treatment Plan)",
+            "price": 299.00,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "All-inclusive package; deep cleaning available if required; prices follow BCDA Fee Guide.",
+            "source": "https://hemlockdentalclinic.com/services/preventative-dental-care/professional-dental-cleaning/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Shen Dental",
+        "website": "https://www.shendental.ca",
+        "location": "3737 Oak St Unit #102, Vancouver, BC V6H 2M4",
+        "source": "https://www.shendental.ca/client-information/faqs/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "range",
+        "price_min": 46.00,
+        "price_max": 90.00,
+        "source_type": "first_party",
+        "confidence": "medium",
+        "inferred": {
+          "tier": "low",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Teeth Cleaning / Deep Cleaning",
+            "price": 46.00,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Range $46-$90 depending on gum condition and time required (15 min to 1 hour); polishing and fluoridation billed at additional cost.",
+            "source": "https://www.shendental.ca/client-information/faqs/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "VCC Dental Clinic",
+        "website": "https://www.vcc.ca/services/eat-shop--more/dental-clinic/",
+        "location": "250 West Pender St (Downtown Campus), Vancouver, BC V6B 1S9",
+        "source": "https://www.vcc.ca/services/eat-shop--more/dental-clinic/",
+        "pricing_visible": true,
+        "visibility_type": "page_visible",
+        "pricing_model": "fixed",
+        "price_min": 30.00,
+        "price_max": 30.00,
+        "source_type": "first_party",
+        "confidence": "high",
+        "inferred": {
+          "tier": "low",
+          "estimated_range": []
+        },
+        "pricing": [
+          {
+            "service": "Dental Hygiene Cleaning - by supervised dental hygiene students (includes $5 screening fee)",
+            "price": 30.00,
+            "currency": "CAD",
+            "billing": "project",
+            "note": "Services performed by VCC dental hygiene students under licensed instructor supervision. Dental insurance not accepted. Screening appointment required first.",
+            "source": "https://www.vcc.ca/services/eat-shop--more/dental-clinic/",
+            "source_type": "first_party",
+            "visibility_type": "page_visible",
+            "inferred": false
+          }
+        ]
+      },
+      {
+        "name": "Anna Vardi RDH (Krystal Dental Hygiene)",
+        "website": "https://annavardi.com",
+        "location": "Kitsilano, Vancouver, BC (corner of Bayswater St and W Broadway)",
+        "source": "https://annavardi.com",
+        "pricing_visible": false,
+        "visibility_type": "not_found",
+        "pricing_model": "custom_quote",
+        "price_min": null,
+        "price_max": null,
+        "source_type": "inferred_only",
+        "confidence": "low",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": [200, 300]
+        },
+        "notes": "Pricing page returned HTTP 404 at time of extraction. Search snippet from May 2024 referenced an estimate of $200-$300 for full preventive cleaning including scaling, root planing, polishing, and fluoride. Separate fees page states fees follow BC Dental Hygiene Association Fee Guide.",
+        "pricing": []
+      },
+      {
+        "name": "Toothbus Mobile Dental Hygiene",
+        "website": "https://www.toothbus.ca",
+        "location": "Mobile clinic - serves Vancouver and Greater Vancouver, BC",
+        "source": "https://www.toothbus.ca",
+        "pricing_visible": false,
+        "visibility_type": "not_found",
+        "pricing_model": "custom_quote",
+        "price_min": null,
+        "price_max": null,
+        "source_type": "inferred_only",
+        "confidence": "low",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": [150, 300]
+        },
+        "notes": "No pricing visible on homepage or dental cleaning service page. Registered mobile dental hygiene clinic; offers direct insurance billing. Estimated range based on BCDA/BCDHA fee guide market norms for Vancouver-area hygiene services.",
+        "pricing": []
+      },
+      {
+        "name": "Robson Square Dental",
+        "website": "https://robsonsquaredental.com",
+        "location": "850-777 Hornby St, Vancouver, BC V6Z 1S4 (Downtown)",
+        "source": "https://robsonsquaredental.com",
+        "pricing_visible": false,
+        "visibility_type": "not_found",
+        "pricing_model": "custom_quote",
+        "price_min": null,
+        "price_max": null,
+        "source_type": "inferred_only",
+        "confidence": "low",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": [120, 250]
+        },
+        "notes": "Blog article published by clinic references general market ranges of $120-$250 for cleaning, described as industry benchmarks rather than the clinic's own published fee schedule. No dedicated pricing or fee page found.",
+        "pricing": []
+      },
+      {
+        "name": "Sun Dentistry",
+        "website": "https://sundentistry.ca",
+        "location": "Burnaby and Richmond, BC (nearest locations to Vancouver)",
+        "source": "https://sundentistry.ca/costs-of-dental-cleaning/",
+        "pricing_visible": false,
+        "visibility_type": "not_found",
+        "pricing_model": "custom_quote",
+        "price_min": null,
+        "price_max": null,
+        "source_type": "inferred_only",
+        "confidence": "low",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": [150, 500]
+        },
+        "notes": "Live page states cleaning costs range from $150 to $500+ following BCDA Fee Guide and scaling starts at $25.30 per unit, but those values are framed as general guidance rather than a clinic fee table. Locations are in Burnaby and Richmond, not Vancouver proper.",
+        "pricing": []
+      },
+      {
+        "name": "Simply Smile Studio",
+        "website": "https://simplysmilestudio.ca",
+        "location": "Burnaby, BC (serves Vancouver area)",
+        "source": "https://simplysmilestudio.ca/how-much-does-dental-cleaning-cost-in-vancouver-in-2025-a-complete-guide/",
+        "pricing_visible": false,
+        "visibility_type": "not_found",
+        "pricing_model": "custom_quote",
+        "price_min": null,
+        "price_max": null,
+        "source_type": "inferred_only",
+        "confidence": "low",
+        "inferred": {
+          "tier": "mid",
+          "estimated_range": [210, 350]
+        },
+        "notes": "Published blog article references $210-$350 as an average market range for Vancouver dental cleanings and $200-$250 for scaling/root planing. These are described as area market prices rather than the clinic's own published fees. No dedicated pricing page found.",
+        "pricing": []
+      }
+    ]
   }
 ]

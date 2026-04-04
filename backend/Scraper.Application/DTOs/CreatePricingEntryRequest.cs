@@ -9,8 +9,7 @@ public sealed class CreatePricingEntryRequest : IValidatableObject
     [StringLength(300)]
     public string Service { get; init; } = string.Empty;
 
-    [Range(typeof(decimal), "0.01", "999999999.99")]
-    public decimal Price { get; init; }
+    public decimal? Price { get; init; }
 
     [Required]
     [StringLength(8)]
@@ -21,7 +20,18 @@ public sealed class CreatePricingEntryRequest : IValidatableObject
 
     public bool IsStartingPrice { get; init; }
 
-    [StringLength(500)]
+    [StringLength(1000)]
+    public string? SourceUrl { get; init; }
+
+    [Required]
+    public PricingSourceType SourceType { get; init; } = PricingSourceType.FirstParty;
+
+    [Required]
+    public PricingVisibilityType VisibilityType { get; init; } = PricingVisibilityType.PageVisible;
+
+    public bool IsInferred { get; init; }
+
+    [StringLength(2000)]
     public string? Note { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
@@ -38,6 +48,16 @@ public sealed class CreatePricingEntryRequest : IValidatableObject
         else if (!Currency.All(char.IsLetter))
         {
             yield return new ValidationResult("Currency must contain letters only.", new[] { nameof(Currency) });
+        }
+
+        if (Price.HasValue && Price.Value < 0)
+        {
+            yield return new ValidationResult("Price cannot be negative.", new[] { nameof(Price) });
+        }
+
+        if (!string.IsNullOrWhiteSpace(SourceUrl) && !Uri.TryCreate(SourceUrl, UriKind.Absolute, out _))
+        {
+            yield return new ValidationResult("SourceUrl must be a valid absolute URL.", new[] { nameof(SourceUrl) });
         }
     }
 }

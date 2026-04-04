@@ -1,7 +1,8 @@
 import Head from "next/head";
+import Image from "next/image";
 import Link from "next/link";
 
-const productName = "Signal Atlas";
+const productName = "Tyros";
 const productCapsules = [
   "Pricing intelligence",
   "Location catalogs",
@@ -54,25 +55,27 @@ export default function LandingPage() {
     <>
       <Head>
         <title>{`${productName} | Pricing and Location Intelligence`}</title>
+        <link rel="icon" href="/logo.png" />
         <meta
           name="description"
-          content="Signal Atlas is a modern intelligence platform for pricing analysis, location data collection, and competitor monitoring."
+          content="Tyros is a modern intelligence platform for pricing analysis, location data collection, and competitor monitoring."
         />
       </Head>
 
       <div className="min-h-screen bg-[#f8f8f5] text-ink-900">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <header className="rounded-full border border-black/5 bg-white/90 px-5 py-4 shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)] backdrop-blur">
+          <header className="rounded-full border border-black/5 bg-white/90 px-5 py-3 shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)] backdrop-blur">
             <div className="flex items-center justify-between gap-4">
               <Link href="/" className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-ink-900 text-sm font-bold text-white">
-                  SA
-                </div>
                 <div>
-                  <div className="text-lg font-bold tracking-tight">{productName}</div>
-                  <div className="text-xs uppercase tracking-[0.2em] text-ink-500">
-                    Pricing and location intelligence
-                  </div>
+                  <Image
+                    src="/logo2.png"
+                    alt="Tyros"
+                    width={420}
+                    height={126}
+                    className="h-auto w-48 max-w-full"
+                    priority
+                  />
                 </div>
               </Link>
 
@@ -100,7 +103,7 @@ export default function LandingPage() {
                   Turn messy web signals into pricing insight and location intelligence.
                 </h1>
                 <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-ink-700">
-                  Signal Atlas helps teams capture live competitor pricing, monitor company location catalogs, and manage collection workflows from one elegant control center.
+                  Tyros helps teams capture live competitor pricing, monitor company location catalogs, and manage collection workflows from one elegant control center.
                 </p>
 
                 <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -275,7 +278,7 @@ export default function LandingPage() {
                     Enter the platform
                   </Link>
                   <a
-                    href="mailto:hello@signalatlas.com"
+                    href="mailto:hello@tyros.ai"
                     className="rounded-full border border-white/20 px-6 py-4 text-center text-sm font-semibold text-white transition hover:bg-white/10"
                   >
                     Book a walkthrough

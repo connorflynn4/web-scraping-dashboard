@@ -40,6 +40,11 @@ public class PricingAnalysisConfiguration : IEntityTypeConfiguration<PricingAnal
         builder.Property(analysis => analysis.PromptVariablesJson)
             .HasColumnType("jsonb");
 
+        builder.Property(analysis => analysis.ExtractionDateUtc);
+
+        builder.Property(analysis => analysis.ExtractionNotesJson)
+            .HasColumnType("jsonb");
+
         builder.Property(analysis => analysis.CreatedAtUtc)
             .IsRequired();
 

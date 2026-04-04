@@ -9,6 +9,8 @@ public sealed record PricingAnalysisDetailDto(
     string? Description,
     string? PromptTemplateKey,
     string? PromptVariablesJson,
+    DateTime? ExtractionDateUtc,
+    string? ExtractionNotesJson,
     DateTime CreatedAtUtc,
     DateTime UpdatedAtUtc,
     PricingAnalysisStatsDto Stats,

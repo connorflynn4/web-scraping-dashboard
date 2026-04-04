@@ -2,7 +2,12 @@ export type SourceType = "staticHtml" | "jsRendered" | "apiDriven";
 export type ExtractionMode = "deterministic" | "ai" | "hybrid";
 export type SchemaType = "location";
 export type JobStatus = "pending" | "running" | "succeeded" | "failed";
-export type PricingBillingModel = "project" | "monthly" | "hourly" | "addon";
+export type PricingBillingModel = "project" | "monthly" | "hourly" | "addon" | "perUnit";
+export type PricingVisibilityType = "navVisible" | "pageVisible" | "hiddenPage" | "notFound";
+export type PricingResearchModel = "fixed" | "startingAt" | "range" | "customQuote";
+export type PricingSourceType = "firstParty" | "thirdParty" | "inferredOnly";
+export type PricingConfidenceLevel = "high" | "medium" | "low";
+export type PricingInferredTier = "low" | "mid" | "high";
 
 export interface RecentJob {
   id: string;
@@ -179,19 +184,37 @@ export interface PricingEntry {
   id: string;
   pricingCompetitorId: string;
   service: string;
-  price: number;
+  price?: number | null;
   currency: string;
   billingModel: PricingBillingModel;
   isStartingPrice: boolean;
+  sourceUrl?: string | null;
+  sourceType: PricingSourceType;
+  visibilityType: PricingVisibilityType;
+  isInferred: boolean;
   note?: string | null;
+}
+
+export interface PricingInferred {
+  tier?: PricingInferredTier | null;
+  estimatedRange: number[];
 }
 
 export interface PricingCompetitor {
   id: string;
   pricingAnalysisId: string;
   name: string;
+  website: string;
   location: string;
   sourceUrl: string;
+  pricingVisible: boolean;
+  visibilityType: PricingVisibilityType;
+  pricingModel: PricingResearchModel;
+  priceMin?: number | null;
+  priceMax?: number | null;
+  sourceType: PricingSourceType;
+  confidence: PricingConfidenceLevel;
+  inferred: PricingInferred;
   notes?: string | null;
   sortOrder: number;
   entries: PricingEntry[];
@@ -206,6 +229,8 @@ export interface PricingAnalysisDetail {
   description?: string | null;
   promptTemplateKey?: string | null;
   promptVariablesJson?: string | null;
+  extractionDateUtc?: string | null;
+  extractionNotesJson?: string | null;
   createdAtUtc: string;
   updatedAtUtc: string;
   stats: PricingAnalysisStats;
@@ -219,37 +244,66 @@ export interface CreateOrUpdatePricingAnalysisRequest {
   location: string;
   description?: string | null;
   promptTemplateKey?: string | null;
+  extractionDateUtc?: string | null;
+  extractionNotesJson?: string | null;
   promptVariablesJson?: string | null;
 }
 
 export interface CreateOrUpdatePricingCompetitorRequest {
   name: string;
   location: string;
+  website?: string | null;
   sourceUrl: string;
+  pricingVisible?: boolean;
+  visibilityType?: PricingVisibilityType;
+  pricingModel?: PricingResearchModel;
+  priceMin?: number | null;
+  priceMax?: number | null;
+  sourceType?: PricingSourceType;
+  confidence?: PricingConfidenceLevel;
+  inferredTier?: PricingInferredTier | null;
+  inferredEstimatedRangeJson?: string | null;
   notes?: string | null;
   sortOrder: number;
 }
 
 export interface CreateOrUpdatePricingEntryRequest {
   service: string;
-  price: number;
+  price?: number | null;
   currency: string;
   billingModel: PricingBillingModel;
   isStartingPrice: boolean;
+  sourceUrl?: string | null;
+  sourceType?: PricingSourceType;
+  visibilityType?: PricingVisibilityType;
+  isInferred?: boolean;
   note?: string | null;
 }
 
 export interface PricingExportEntry {
   service: string;
-  price: number;
+  price?: number | null;
   currency: string;
+  source?: string | null;
+  sourceType: PricingSourceType;
+  visibilityType: PricingVisibilityType;
+  isInferred: boolean;
   note?: string | null;
   billing?: string | null;
 }
 
 export interface PricingExportCompetitor {
   name: string;
+  website: string;
   location: string;
+  pricingVisible: boolean;
+  visibilityType: PricingVisibilityType;
+  pricingModel: PricingResearchModel;
+  priceMin?: number | null;
+  priceMax?: number | null;
+  sourceType: PricingSourceType;
+  confidence: PricingConfidenceLevel;
+  inferred: PricingInferred;
   pricing: PricingExportEntry[];
   source: string;
 }

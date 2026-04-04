@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text;
+using System.Text.Json;
 
 namespace Scraper.Application.DTOs;
 
@@ -25,6 +27,10 @@ public sealed class CreatePricingAnalysisRequest : IValidatableObject
 
     [StringLength(120)]
     public string? PromptTemplateKey { get; init; }
+
+    public DateTime? ExtractionDateUtc { get; init; }
+
+    public string? ExtractionNotesJson { get; init; }
 
     public string? PromptVariablesJson { get; init; }
 
@@ -54,6 +60,32 @@ public sealed class CreatePricingAnalysisRequest : IValidatableObject
         if (string.IsNullOrWhiteSpace(Location))
         {
             yield return new ValidationResult("Location is required.", new[] { nameof(Location) });
+        }
+
+        if (!string.IsNullOrWhiteSpace(PromptVariablesJson) && !IsValidJson(PromptVariablesJson))
+        {
+            yield return new ValidationResult("PromptVariablesJson must be valid JSON.", new[] { nameof(PromptVariablesJson) });
+        }
+
+        if (!string.IsNullOrWhiteSpace(ExtractionNotesJson) && !IsValidJson(ExtractionNotesJson))
+        {
+            yield return new ValidationResult("ExtractionNotesJson must be valid JSON.", new[] { nameof(ExtractionNotesJson) });
+        }
+    }
+
+    private static bool IsValidJson(string value)
+    {
+        var bytes = Encoding.UTF8.GetBytes(value);
+        var reader = new Utf8JsonReader(bytes);
+
+        try
+        {
+            using var _ = JsonDocument.ParseValue(ref reader);
+            return true;
+        }
+        catch (JsonException)
+        {
+            return false;
         }
     }
 }

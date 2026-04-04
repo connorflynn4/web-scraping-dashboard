@@ -28,6 +28,7 @@ import {
 import type {
   CreateOrUpdatePricingCompetitorRequest,
   CreateOrUpdatePricingEntryRequest,
+  PricingBillingModel,
   PricingCompetitor,
   PricingEntry
 } from "@/types/api";
@@ -70,19 +71,65 @@ function TrashIcon() {
   );
 }
 
-function competitorProjectEntries(competitor: PricingCompetitor) {
-  return competitor.entries.filter((entry) => entry.billingModel === "project");
+function benchmarkEntries(entries: PricingEntry[]) {
+  const visibleEntries = entries.filter((entry) => !entry.isInferred && entry.price != null);
+  const nonAddonEntries = visibleEntries.filter((entry) => entry.billingModel !== "addon");
+  return nonAddonEntries.length > 0 ? nonAddonEntries : visibleEntries;
 }
 
-function competitorRangeLabel(competitor: PricingCompetitor) {
-  const projectEntries = competitorProjectEntries(competitor);
-
-  if (projectEntries.length === 0) {
-    return "No project pricing";
+function primaryBillingModel(entries: PricingEntry[]): PricingBillingModel | null {
+  const rankedEntries = benchmarkEntries(entries);
+  if (rankedEntries.length === 0) {
+    return null;
   }
 
-  const currency = projectEntries[0]?.currency ?? "CAD";
-  const prices = projectEntries.map((entry) => entry.price);
+  const order: PricingBillingModel[] = ["project", "perUnit", "monthly", "hourly", "addon"];
+
+  return (
+    order
+      .map((billingModel) => ({
+        billingModel,
+        count: rankedEntries.filter((entry) => entry.billingModel === billingModel).length
+      }))
+      .sort((left, right) => right.count - left.count)[0]?.billingModel ?? null
+  );
+}
+
+function entriesForModel(entries: PricingEntry[], billingModel: PricingBillingModel | null) {
+  const candidates = benchmarkEntries(entries);
+  if (!billingModel) {
+    return candidates;
+  }
+
+  return candidates.filter((entry) => entry.billingModel === billingModel);
+}
+
+function pricingCopy(billingModel: PricingBillingModel | null) {
+  switch (billingModel) {
+    case "project":
+      return { rangeLabel: "Package range", rowLabel: "Package rows", emptyLabel: "No package pricing", hint: "One-time package pricing" };
+    case "perUnit":
+      return { rangeLabel: "Per-unit range", rowLabel: "Per-unit rows", emptyLabel: "No per-unit pricing", hint: "Visible per-unit pricing" };
+    case "monthly":
+      return { rangeLabel: "Monthly range", rowLabel: "Monthly rows", emptyLabel: "No monthly pricing", hint: "Visible monthly pricing" };
+    case "hourly":
+      return { rangeLabel: "Hourly range", rowLabel: "Hourly rows", emptyLabel: "No hourly pricing", hint: "Visible hourly pricing" };
+    case "addon":
+      return { rangeLabel: "Add-on range", rowLabel: "Add-on rows", emptyLabel: "No add-on pricing", hint: "Visible add-on pricing" };
+    default:
+      return { rangeLabel: "Visible range", rowLabel: "Visible rows", emptyLabel: "No visible pricing", hint: "Primary visible pricing rows" };
+  }
+}
+
+function competitorRangeLabel(competitor: PricingCompetitor, billingModel: PricingBillingModel | null) {
+  const relevantEntries = entriesForModel(competitor.entries, billingModel);
+
+  if (relevantEntries.length === 0) {
+    return pricingCopy(billingModel).emptyLabel;
+  }
+
+  const currency = relevantEntries[0]?.currency ?? "CAD";
+  const prices = relevantEntries.map((entry) => entry.price as number);
   const min = Math.min(...prices);
   const max = Math.max(...prices);
 
@@ -116,6 +163,9 @@ export default function PricingCompetitorDetailPage() {
   );
 
   const competitor = analysisState.data?.competitors.find((item) => item.id === competitorId) ?? null;
+  const analysisEntries = analysisState.data?.competitors.flatMap((item) => item.entries) ?? [];
+  const primaryModel = primaryBillingModel(analysisEntries);
+  const primaryModelCopy = pricingCopy(primaryModel);
 
   async function reloadAndClear(message?: string) {
     setNotice(message ?? null);
@@ -284,11 +334,11 @@ export default function PricingCompetitorDetailPage() {
 
           <section className="grid gap-4 xl:grid-cols-4">
             <StatCard label="Pricing rows" value={competitor.entries.length} hint="All public services captured" />
-            <StatCard label="Project Range" value={competitorRangeLabel(competitor)} hint="One-time website/build packages" />
+            <StatCard label={primaryModelCopy.rangeLabel} value={competitorRangeLabel(competitor, primaryModel)} hint={primaryModelCopy.hint} />
             <StatCard
-              label="Project Rows"
-              value={competitorProjectEntries(competitor).length}
-              hint="Rows used in min, max, and average market stats"
+              label={primaryModelCopy.rowLabel}
+              value={entriesForModel(competitor.entries, primaryModel).length}
+              hint="Rows used in the dominant market pricing view"
             />
             <StatCard label="Location" value={competitor.location} hint="Market record stored in the benchmark" />
           </section>

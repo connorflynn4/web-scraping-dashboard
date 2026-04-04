@@ -1,5 +1,6 @@
-using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
 using Scraper.Application.DTOs;
 using Scraper.Application.Exceptions;
 using Scraper.Application.Interfaces;
@@ -67,6 +68,8 @@ public class PricingAnalysisService : IPricingAnalysisService
             Description = NormalizeOptional(request.Description),
             PromptTemplateKey = NormalizeOptional(request.PromptTemplateKey),
             PromptVariablesJson = NormalizeOptional(request.PromptVariablesJson),
+            ExtractionDateUtc = request.ExtractionDateUtc,
+            ExtractionNotesJson = NormalizeOptional(request.ExtractionNotesJson),
             CreatedAtUtc = now,
             UpdatedAtUtc = now
         };
@@ -103,6 +106,8 @@ public class PricingAnalysisService : IPricingAnalysisService
         analysis.Description = NormalizeOptional(request.Description);
         analysis.PromptTemplateKey = NormalizeOptional(request.PromptTemplateKey);
         analysis.PromptVariablesJson = NormalizeOptional(request.PromptVariablesJson);
+        analysis.ExtractionDateUtc = request.ExtractionDateUtc;
+        analysis.ExtractionNotesJson = NormalizeOptional(request.ExtractionNotesJson);
         analysis.UpdatedAtUtc = DateTime.UtcNow;
 
         await _dbContext.SaveChangesAsync(cancellationToken);
@@ -140,8 +145,18 @@ public class PricingAnalysisService : IPricingAnalysisService
             Id = Guid.NewGuid(),
             PricingAnalysisId = analysisId,
             Name = request.Name.Trim(),
+            Website = NormalizeOptional(request.Website) ?? request.SourceUrl.Trim(),
             Location = request.Location.Trim(),
             SourceUrl = request.SourceUrl.Trim(),
+            PricingVisible = request.PricingVisible,
+            VisibilityType = request.VisibilityType,
+            PricingModel = request.PricingModel,
+            PriceMin = request.PriceMin,
+            PriceMax = request.PriceMax,
+            SourceType = request.SourceType,
+            Confidence = request.Confidence,
+            InferredTier = request.InferredTier,
+            InferredEstimatedRangeJson = NormalizeOptional(request.InferredEstimatedRangeJson),
             Notes = NormalizeOptional(request.Notes),
             SortOrder = request.SortOrder
         };
@@ -170,8 +185,18 @@ public class PricingAnalysisService : IPricingAnalysisService
         }
 
         competitor.Name = request.Name.Trim();
+        competitor.Website = NormalizeOptional(request.Website) ?? request.SourceUrl.Trim();
         competitor.Location = request.Location.Trim();
         competitor.SourceUrl = request.SourceUrl.Trim();
+        competitor.PricingVisible = request.PricingVisible;
+        competitor.VisibilityType = request.VisibilityType;
+        competitor.PricingModel = request.PricingModel;
+        competitor.PriceMin = request.PriceMin;
+        competitor.PriceMax = request.PriceMax;
+        competitor.SourceType = request.SourceType;
+        competitor.Confidence = request.Confidence;
+        competitor.InferredTier = request.InferredTier;
+        competitor.InferredEstimatedRangeJson = NormalizeOptional(request.InferredEstimatedRangeJson);
         competitor.Notes = NormalizeOptional(request.Notes);
         competitor.SortOrder = request.SortOrder;
         competitor.PricingAnalysis.UpdatedAtUtc = DateTime.UtcNow;
@@ -222,6 +247,10 @@ public class PricingAnalysisService : IPricingAnalysisService
             Currency = request.Currency.Trim().ToUpperInvariant(),
             BillingModel = request.BillingModel,
             IsStartingPrice = request.IsStartingPrice,
+            SourceUrl = NormalizeOptional(request.SourceUrl),
+            SourceType = request.SourceType,
+            VisibilityType = request.VisibilityType,
+            IsInferred = request.IsInferred,
             Note = NormalizeOptional(request.Note)
         };
 
@@ -254,6 +283,10 @@ public class PricingAnalysisService : IPricingAnalysisService
         entry.Currency = request.Currency.Trim().ToUpperInvariant();
         entry.BillingModel = request.BillingModel;
         entry.IsStartingPrice = request.IsStartingPrice;
+        entry.SourceUrl = NormalizeOptional(request.SourceUrl);
+        entry.SourceType = request.SourceType;
+        entry.VisibilityType = request.VisibilityType;
+        entry.IsInferred = request.IsInferred;
         entry.Note = NormalizeOptional(request.Note);
         entry.PricingCompetitor.PricingAnalysis.UpdatedAtUtc = DateTime.UtcNow;
 
@@ -295,15 +328,28 @@ public class PricingAnalysisService : IPricingAnalysisService
         return analysis.Competitors
             .Select(competitor => new PricingExportCompetitorDto(
                 competitor.Name,
+                competitor.Website,
                 competitor.Location,
+                competitor.PricingVisible,
+                competitor.VisibilityType,
+                competitor.PricingModel,
+                competitor.PriceMin,
+                competitor.PriceMax,
+                competitor.SourceType,
+                competitor.Confidence,
+                BuildInferredValue(competitor.InferredTier, competitor.InferredEstimatedRangeJson),
                 competitor.Entries
                     .OrderBy(entry => entry.Service)
                     .Select(entry => new PricingExportEntryDto(
                         entry.Service,
                         entry.Price,
                         entry.Currency,
+                        entry.SourceUrl,
+                        entry.SourceType,
+                        entry.VisibilityType,
+                        entry.IsInferred,
                         BuildExportNote(entry),
-                        entry.BillingModel == PricingBillingModel.Project ? null : entry.BillingModel.ToString().ToLowerInvariant()))
+                        entry.BillingModel.ToString().ToLowerInvariant()))
                     .ToList(),
                 competitor.SourceUrl))
             .ToList();
@@ -336,8 +382,17 @@ public class PricingAnalysisService : IPricingAnalysisService
                 existing.Id,
                 existing.PricingAnalysisId,
                 existing.Name,
+                existing.Website,
                 existing.Location,
                 existing.SourceUrl,
+                existing.PricingVisible,
+                existing.VisibilityType,
+                existing.PricingModel,
+                existing.PriceMin,
+                existing.PriceMax,
+                existing.SourceType,
+                existing.Confidence,
+                BuildInferredValue(existing.InferredTier, existing.InferredEstimatedRangeJson),
                 existing.Notes,
                 existing.SortOrder,
                 existing.Entries
@@ -365,8 +420,17 @@ public class PricingAnalysisService : IPricingAnalysisService
                 competitor.Id,
                 competitor.PricingAnalysisId,
                 competitor.Name,
+                competitor.Website,
                 competitor.Location,
                 competitor.SourceUrl,
+                competitor.PricingVisible,
+                competitor.VisibilityType,
+                competitor.PricingModel,
+                competitor.PriceMin,
+                competitor.PriceMax,
+                competitor.SourceType,
+                competitor.Confidence,
+                BuildInferredValue(competitor.InferredTier, competitor.InferredEstimatedRangeJson),
                 competitor.Notes,
                 competitor.SortOrder,
                 competitor.Entries
@@ -386,6 +450,8 @@ public class PricingAnalysisService : IPricingAnalysisService
             analysis.Description,
             analysis.PromptTemplateKey,
             analysis.PromptVariablesJson,
+            analysis.ExtractionDateUtc,
+            analysis.ExtractionNotesJson,
             analysis.CreatedAtUtc,
             analysis.UpdatedAtUtc,
             stats,
@@ -396,7 +462,7 @@ public class PricingAnalysisService : IPricingAnalysisService
     {
         var entries = competitors.SelectMany(competitor => competitor.Entries).ToList();
         var projectEntries = entries
-            .Where(entry => entry.BillingModel == PricingBillingModel.Project)
+            .Where(entry => entry.BillingModel == PricingBillingModel.Project && entry.Price.HasValue)
             .ToList();
 
         var statsCurrency = projectEntries
@@ -414,9 +480,9 @@ public class PricingAnalysisService : IPricingAnalysisService
             competitors.Count,
             entries.Count,
             comparableProjectEntries.Count,
-            comparableProjectEntries.Count > 0 ? comparableProjectEntries.Min(entry => entry.Price) : null,
-            comparableProjectEntries.Count > 0 ? comparableProjectEntries.Max(entry => entry.Price) : null,
-            comparableProjectEntries.Count > 0 ? decimal.Round(comparableProjectEntries.Average(entry => entry.Price), 2) : null,
+            comparableProjectEntries.Count > 0 ? comparableProjectEntries.Min(entry => entry.Price!.Value) : null,
+            comparableProjectEntries.Count > 0 ? comparableProjectEntries.Max(entry => entry.Price!.Value) : null,
+            comparableProjectEntries.Count > 0 ? decimal.Round(comparableProjectEntries.Average(entry => entry.Price!.Value), 2) : null,
             statsCurrency);
     }
 
@@ -429,6 +495,10 @@ public class PricingAnalysisService : IPricingAnalysisService
             entry.Currency,
             entry.BillingModel,
             entry.IsStartingPrice,
+            entry.SourceUrl,
+            entry.SourceType,
+            entry.VisibilityType,
+            entry.IsInferred,
             entry.Note);
 
     private static PricingEntryDto MapEntryValue(PricingEntry entry) =>
@@ -440,6 +510,10 @@ public class PricingAnalysisService : IPricingAnalysisService
             entry.Currency,
             entry.BillingModel,
             entry.IsStartingPrice,
+            entry.SourceUrl,
+            entry.SourceType,
+            entry.VisibilityType,
+            entry.IsInferred,
             entry.Note);
 
     private static string NormalizeSlug(string value) => value.Trim().ToLowerInvariant();
@@ -465,5 +539,24 @@ public class PricingAnalysisService : IPricingAnalysisService
         }
 
         return notes.Count > 0 ? string.Join("; ", notes) : null;
+    }
+
+    private static PricingInferredDto BuildInferredValue(PricingInferredTier? tier, string? estimatedRangeJson)
+    {
+        var estimatedRange = new List<decimal>();
+
+        if (!string.IsNullOrWhiteSpace(estimatedRangeJson))
+        {
+            try
+            {
+                estimatedRange = JsonSerializer.Deserialize<List<decimal>>(estimatedRangeJson) ?? new List<decimal>();
+            }
+            catch (JsonException)
+            {
+                estimatedRange = new List<decimal>();
+            }
+        }
+
+        return new PricingInferredDto(tier, estimatedRange);
     }
 }

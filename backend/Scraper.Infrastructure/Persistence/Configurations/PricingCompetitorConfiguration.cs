@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Scraper.Domain.Entities;
+using Scraper.Domain.Enums;
 
 namespace Scraper.Infrastructure.Persistence.Configurations;
 
@@ -18,6 +19,10 @@ public class PricingCompetitorConfiguration : IEntityTypeConfiguration<PricingCo
             .IsRequired()
             .HasMaxLength(200);
 
+        builder.Property(competitor => competitor.Website)
+            .IsRequired()
+            .HasMaxLength(1000);
+
         builder.Property(competitor => competitor.Location)
             .IsRequired()
             .HasMaxLength(160);
@@ -26,8 +31,44 @@ public class PricingCompetitorConfiguration : IEntityTypeConfiguration<PricingCo
             .IsRequired()
             .HasMaxLength(1000);
 
+        builder.Property(competitor => competitor.PricingVisible)
+            .IsRequired();
+
+        builder.Property(competitor => competitor.VisibilityType)
+            .HasConversion<string>()
+            .HasMaxLength(32)
+            .IsRequired();
+
+        builder.Property(competitor => competitor.PricingModel)
+            .HasConversion<string>()
+            .HasMaxLength(32)
+            .IsRequired();
+
+        builder.Property(competitor => competitor.PriceMin)
+            .HasPrecision(12, 2);
+
+        builder.Property(competitor => competitor.PriceMax)
+            .HasPrecision(12, 2);
+
+        builder.Property(competitor => competitor.SourceType)
+            .HasConversion<string>()
+            .HasMaxLength(32)
+            .IsRequired();
+
+        builder.Property(competitor => competitor.Confidence)
+            .HasConversion<string>()
+            .HasMaxLength(16)
+            .IsRequired();
+
+        builder.Property(competitor => competitor.InferredTier)
+            .HasConversion<string>()
+            .HasMaxLength(16);
+
+        builder.Property(competitor => competitor.InferredEstimatedRangeJson)
+            .HasColumnType("jsonb");
+
         builder.Property(competitor => competitor.Notes)
-            .HasMaxLength(2000);
+            .HasMaxLength(4000);
 
         builder.Property(competitor => competitor.SortOrder)
             .IsRequired();

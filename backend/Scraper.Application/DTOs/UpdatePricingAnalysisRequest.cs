@@ -26,6 +26,10 @@ public sealed class UpdatePricingAnalysisRequest : IValidatableObject
     [StringLength(120)]
     public string? PromptTemplateKey { get; init; }
 
+    public DateTime? ExtractionDateUtc { get; init; }
+
+    public string? ExtractionNotesJson { get; init; }
+
     public string? PromptVariablesJson { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
@@ -38,6 +42,8 @@ public sealed class UpdatePricingAnalysisRequest : IValidatableObject
                      Location = Location,
                      Description = Description,
                      PromptTemplateKey = PromptTemplateKey,
+                     ExtractionDateUtc = ExtractionDateUtc,
+                     ExtractionNotesJson = ExtractionNotesJson,
                      PromptVariablesJson = PromptVariablesJson
                  }.Validate(validationContext))
         {

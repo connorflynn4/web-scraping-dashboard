@@ -10,6 +10,8 @@ public class PricingAnalysis
     public string? Description { get; set; }
     public string? PromptTemplateKey { get; set; }
     public string? PromptVariablesJson { get; set; }
+    public DateTime? ExtractionDateUtc { get; set; }
+    public string? ExtractionNotesJson { get; set; }
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
 

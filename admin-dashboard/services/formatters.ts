@@ -43,6 +43,8 @@ export function formatBillingModel(value: PricingBillingModel): string {
       return "Hourly";
     case "addon":
       return "Add-on";
+    case "perUnit":
+      return "Per unit";
   }
 }
 

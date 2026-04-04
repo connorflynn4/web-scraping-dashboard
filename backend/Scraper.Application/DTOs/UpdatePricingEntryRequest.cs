@@ -9,8 +9,7 @@ public sealed class UpdatePricingEntryRequest : IValidatableObject
     [StringLength(300)]
     public string Service { get; init; } = string.Empty;
 
-    [Range(typeof(decimal), "0.01", "999999999.99")]
-    public decimal Price { get; init; }
+    public decimal? Price { get; init; }
 
     [Required]
     [StringLength(8)]
@@ -21,7 +20,18 @@ public sealed class UpdatePricingEntryRequest : IValidatableObject
 
     public bool IsStartingPrice { get; init; }
 
-    [StringLength(500)]
+    [StringLength(1000)]
+    public string? SourceUrl { get; init; }
+
+    [Required]
+    public PricingSourceType SourceType { get; init; } = PricingSourceType.FirstParty;
+
+    [Required]
+    public PricingVisibilityType VisibilityType { get; init; } = PricingVisibilityType.PageVisible;
+
+    public bool IsInferred { get; init; }
+
+    [StringLength(2000)]
     public string? Note { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
@@ -33,6 +43,10 @@ public sealed class UpdatePricingEntryRequest : IValidatableObject
                      Currency = Currency,
                      BillingModel = BillingModel,
                      IsStartingPrice = IsStartingPrice,
+                     SourceUrl = SourceUrl,
+                     SourceType = SourceType,
+                     VisibilityType = VisibilityType,
+                     IsInferred = IsInferred,
                      Note = Note
                  }.Validate(validationContext))
         {
